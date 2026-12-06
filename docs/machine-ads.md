@@ -73,6 +73,10 @@ the biggest line.
   the headline and packs above the ball and the tag and TAP TO BUY! inside its
   red top. Its cards don't fade; they fly all the way off the screen.
 
+Both footers read "100% Authentic | LehighValleyPokemon.com" (the catalog's
+optional `footer` field replaces the default three items), and the flying cards
+pass in front of the sparkles outside the ball.
+
 Set `--band-top`/`--band-bottom` in ad-pokeball-themes.css to nudge either bar.
 Pokéball `moreCopy` entries name their layout with `variant` instead of relying
 on list position. The library now holds 402 ads.

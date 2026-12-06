@@ -21,6 +21,14 @@ document.querySelector('.controls h2').textContent = ad.title;
 document.querySelector('.theme-kicker').textContent = ad.kicker;
 document.querySelectorAll('h1 span').forEach((span, index) => { span.textContent = ad.headline[index]; });
 document.querySelector('.product-tag').textContent = ad.tag;
+// An ad may replace the footer's default items (Pokéball shows the website).
+if (ad.footer) {
+  document.querySelector('.features').replaceChildren(...ad.footer.map((text) => {
+    const item = document.createElement('span');
+    item.textContent = text;
+    return item;
+  }));
+}
 document.querySelector('.sticker').textContent = ad.badge ?? '';
 document.querySelector('#export-command').textContent = `npm run export:ad -- --ad ${ad.id}`;
 const cleanParams = new URLSearchParams(location.search);

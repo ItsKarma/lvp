@@ -126,6 +126,16 @@
 [data-theme="pokeball"] .purchase { color: var(--red); }
 [data-theme="pokeball"] .tap-icon { color: var(--ink); }
 [data-theme="pokeball"] .features { background: var(--ink); color: var(--paper); border-color: var(--red); }
+/* Two items (100% Authentic | the website), a little larger than the default three. */
+[data-theme="pokeball"] .features { justify-content: center; gap: 7cqw; }
+[data-theme="pokeball"] .features span { font-size: 2.9cqw; }
+[data-theme="pokeball"] .features span + span { padding-left: 7cqw; }
+/* The website keeps its own capitals (LehighValleyPokemon.com) instead of the footer's all caps. */
+[data-theme="pokeball"] .features span:last-child { text-transform: none; }
+/* Cards fly in front of the sparkles outside the ball. Ball Slim Tower's
+   lower-left sparkle sits inside the ball, so it stays above it. */
+[data-theme="pokeball"] .spark { z-index: 0; }
+[data-theme="pokeball"][data-variant="tower"] .spark-three { z-index: 1; }
 
 /* Ball Slim Tower: the bar lines up with the black stripe on the slim tower's wrap
    (77.5%–87.25% of the 1080 × 1920 screen, first measured from where TAP TO
