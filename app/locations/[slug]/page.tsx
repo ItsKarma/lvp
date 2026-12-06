@@ -65,7 +65,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
           <div className="relative mx-auto max-w-6xl">
             <Link
               href="/locations"
-              className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/60 transition-colors hover:text-white"
+              className="mb-6 flex w-fit items-center gap-1.5 text-sm font-semibold text-white/60 transition-colors hover:text-white"
             >
               <ArrowLeft size={15} /> All locations
             </Link>

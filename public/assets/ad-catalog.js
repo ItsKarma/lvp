@@ -157,6 +157,8 @@ const firstAds = [
     headline: ['BUY', 'POKÉMON', 'CARDS', 'HERE'],
     kicker: '',
     tag: 'Pick your next pack',
+    // Replaces the default three-item footer; the other Pokéball ads inherit it.
+    footer: ['100% Authentic', 'LehighValleyPokemon.com'],
     file: 'pokemon-pokeball.mp4',
   },
   {
@@ -1199,6 +1201,7 @@ export const ads = adGroups.flatMap((group) => {
         kicker: copy.kicker ?? first.kicker,
         tag: copy.tag,
         badge: copy.badge ?? '',
+        ...(first.footer && { footer: copy.footer ?? first.footer }),
         file: `pokemon-${id}.mp4`,
         group: group.id,
       };
