@@ -2,10 +2,12 @@ import type { StaticImageData } from 'next/image';
 import fifteenthSunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
 import allentownFarmersMarketPhoto from '@/public/location-photos/LVPAllentownFarmersMarket.jpeg';
 import barbershopEastPhoto from '@/public/location-photos/LVPBarbershopEast.jpeg';
+import gravityVaultPhoto from '@/public/location-photos/LVPGravityVault.jpeg';
 import hamiltonSunocoPhoto from '@/public/location-photos/LVPHamiltonSunoco.jpeg';
 import hereAndGonePhoto from '@/public/location-photos/LVPHereAndGone.jpeg';
 import northamptonExxonPhoto from '@/public/location-photos/LVPNorthamptonExxon.jpeg';
 import placeholderPhoto from '@/public/location-photos/placeholder.svg';
+import smpSteaksPhoto from '@/public/location-photos/LVPSMPSteaks.jpeg';
 
 export interface MachineLocation {
   /** URL path segment: /locations/<slug>. Give Google this full URL. */
@@ -39,9 +41,8 @@ export const machineLocations: MachineLocation[] = [
     city: 'Whitehall',
     state: 'PA',
     postalCode: '18052',
-    comingSoon: true,
-    photo: placeholderPhoto,
-    photoAlt: 'Placeholder graphic for SMP Steaks. A machine is not pictured.',
+    photo: smpSteaksPhoto,
+    photoAlt: 'Pokémon card vending machine at SMP Steaks',
   },
   {
     slug: 'allentown-farmers-market',
@@ -91,9 +92,8 @@ export const machineLocations: MachineLocation[] = [
     state: 'PA',
     postalCode: '18052',
     placement: 'Inside the Whitehall Mall.',
-    comingSoon: true,
-    photo: placeholderPhoto,
-    photoAlt: 'Placeholder graphic for The Gravity Vault. A machine is not pictured.',
+    photo: gravityVaultPhoto,
+    photoAlt: 'Pokémon card vending machine at The Gravity Vault',
   },
   {
     slug: 'lehigh-valley-barbershop-east',
