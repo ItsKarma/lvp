@@ -3,11 +3,13 @@ import fifteenthSunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
 import allentownFarmersMarketPhoto from '@/public/location-photos/LVPAllentownFarmersMarket.jpeg';
 import barbershopEastPhoto from '@/public/location-photos/LVPBarbershopEast.jpeg';
 import gravityVaultPhoto from '@/public/location-photos/LVPGravityVault.jpeg';
+import gravityVaultWidePhoto from '@/public/location-photos/LVPGravityVaultWide.jpeg';
 import hamiltonSunocoPhoto from '@/public/location-photos/LVPHamiltonSunoco.jpeg';
 import hereAndGonePhoto from '@/public/location-photos/LVPHereAndGone.jpeg';
 import northamptonExxonPhoto from '@/public/location-photos/LVPNorthamptonExxon.jpeg';
 import placeholderPhoto from '@/public/location-photos/placeholder.svg';
 import smpSteaksPhoto from '@/public/location-photos/LVPSMPSteaks.jpeg';
+import smpSteaksWidePhoto from '@/public/location-photos/LVPSMPSteaksWide.jpeg';
 
 export interface MachineLocation {
   /** URL path segment: /locations/<slug>. Give Google this full URL. */
@@ -31,6 +33,18 @@ export interface MachineLocation {
    */
   photo: StaticImageData;
   photoAlt: string;
+  /**
+   * Extra photos that only show in the homepage carousel. Add one the same way
+   * as the main photo. `position` is a CSS object-position ("30% 50%") for when
+   * the machine sits off-center and the crop would cut it out (default "50% 30%").
+   */
+  morePhotos?: LocationPhoto[];
+}
+
+export interface LocationPhoto {
+  photo: StaticImageData;
+  alt: string;
+  position?: string;
 }
 
 export const machineLocations: MachineLocation[] = [
@@ -43,6 +57,13 @@ export const machineLocations: MachineLocation[] = [
     postalCode: '18052',
     photo: smpSteaksPhoto,
     photoAlt: 'Pokémon card vending machine at SMP Steaks',
+    morePhotos: [
+      {
+        photo: smpSteaksWidePhoto,
+        alt: 'Pokémon card vending machine in the dining area at SMP Steaks',
+        position: '15% 50%',
+      },
+    ],
   },
   {
     slug: 'allentown-farmers-market',
@@ -94,6 +115,12 @@ export const machineLocations: MachineLocation[] = [
     placement: 'Inside the Whitehall Mall.',
     photo: gravityVaultPhoto,
     photoAlt: 'Pokémon card vending machine at The Gravity Vault',
+    morePhotos: [
+      {
+        photo: gravityVaultWidePhoto,
+        alt: 'Pokémon card vending machine beside the climbing wall at The Gravity Vault',
+      },
+    ],
   },
   {
     slug: 'lehigh-valley-barbershop-east',
@@ -128,6 +155,32 @@ export const machineLocations: MachineLocation[] = [
     photoAlt: 'Placeholder graphic for Lehigh Valley International Airport. A machine is not pictured.',
   },
 ];
+
+export interface CarouselSlide extends LocationPhoto {
+  slug: string;
+  name: string;
+  city: string;
+}
+
+/**
+ * Homepage carousel: every live location's main photo in list order, then the
+ * extra photos. Coming soon locations and placeholders are skipped.
+ */
+export function carouselSlides(): CarouselSlide[] {
+  const live = machineLocations.filter(
+    (location) => !location.comingSoon && location.photo !== placeholderPhoto,
+  );
+  const slide = (location: MachineLocation, photo: LocationPhoto) => ({
+    ...photo,
+    slug: location.slug,
+    name: location.name,
+    city: location.city,
+  });
+  return [
+    ...live.map((location) => slide(location, { photo: location.photo, alt: location.photoAlt })),
+    ...live.flatMap((location) => (location.morePhotos ?? []).map((photo) => slide(location, photo))),
+  ];
+}
 
 export function getMachineLocation(slug: string) {
   return machineLocations.find((location) => location.slug === slug);

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -11,11 +10,12 @@ import {
 import CTA from '@/components/CTA';
 import FAQ from '@/components/FAQ';
 import FeatureCard from '@/components/FeatureCard';
+import LocationCarousel from '@/components/LocationCarousel';
 import LocationList from '@/components/LocationList';
 import Section from '@/components/Section';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
-import { machineLocations } from '@/lib/locations';
+import { carouselSlides, machineLocations } from '@/lib/locations';
 import { siteConfig } from '@/lib/site';
 
 const buySteps = [
@@ -112,14 +112,7 @@ export default function HomePage() {
             <div className="relative mx-auto w-full max-w-[440px] animate-fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
               <div className="pointer-events-none absolute -inset-8 animate-pulse-glow rounded-[48px] bg-bolt/20 blur-3xl" />
               <div className="relative aspect-5/4 overflow-hidden rounded-2xl border border-white/10 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] lg:aspect-4/5">
-                <Image
-                  src="/LVPVendingPokemonMachine2.png"
-                  alt="Lehigh Valley Pokémon card vending machine on a store wall"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 440px, 92vw"
-                  className="object-cover object-[62%_26%] lg:object-center"
-                />
+                <LocationCarousel slides={carouselSlides()} />
               </div>
             </div>
 
