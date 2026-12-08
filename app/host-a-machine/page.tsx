@@ -287,16 +287,13 @@ export default function HostPage() {
           subtitle="We have a fit for almost any location with steady foot traffic and a few square feet to spare."
           width="wide"
         >
-          <div className="flex flex-wrap justify-center gap-3">
+          <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-lg font-semibold text-white/80">
             {locationTypes.map((type) => (
-              <span
-                key={type}
-                className="rounded-full border border-white/15 bg-ink px-5 py-2.5 text-sm font-semibold text-white/80"
-              >
+              <li key={type} className="whitespace-nowrap">
                 {type}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mx-auto mt-8 max-w-xl text-center text-sm text-white/55">
             Not on the list? Ask anyway. Some of our best performing spots were places nobody
             expected.

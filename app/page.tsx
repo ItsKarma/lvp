@@ -6,7 +6,6 @@ import {
   CreditCard,
   Hand,
   MousePointerClick,
-  Sparkles,
   Store,
 } from 'lucide-react';
 import CTA from '@/components/CTA';
@@ -97,8 +96,7 @@ export default function HomePage() {
 
           <div className="relative mx-auto grid max-w-6xl gap-x-12 gap-y-8 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="animate-fade-up lg:col-start-1 lg:row-start-1 lg:self-end">
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-bolt/40 bg-bolt/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-bolt">
-                <Sparkles size={14} />
+              <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-bolt">
                 Pokémon card vending in the Lehigh Valley
               </p>
               <h1 className="display text-4xl leading-[1.05] md:text-6xl">
