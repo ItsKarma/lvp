@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     // Let browsers and Vercel reuse resized images for 31 days instead of re-checking every visit.
     minimumCacheTTL: 2678400,
+    // Pull Wall photos live in Vercel Blob.
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
   async redirects() {
     return [

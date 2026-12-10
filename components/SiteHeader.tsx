@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 import Logo from '@/components/Logo';
 
 const navItems = [
+  { label: 'Pull Wall', href: '/pulls' },
   { label: 'Pack Policy', href: '/authenticity' },
   { label: 'Support', href: '/support' },
   { label: 'Host a Machine', href: '/host-a-machine' },

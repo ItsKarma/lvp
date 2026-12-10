@@ -26,6 +26,8 @@ Open http://localhost:3000
 | --- | --- | --- |
 | `FORMSPREE_DEPLOY_KEY` | yes | `npm run build` runs `formspree deploy` first |
 | `NEXT_PUBLIC_FORMSPREE_PROJECT` | yes | Renders the lead forms |
+| `BLOB_READ_WRITE_TOKEN` | yes | Pull Wall photo storage (Vercel Blob store `lvp-pulls`, connected to the project) |
+| `PULLS_ADMIN_PASSWORD` | yes | Password for the Pull Wall review page at `/pulls/review`. At least 16 characters, or reviewing stays off |
 | `NEXT_PUBLIC_META_PIXEL_ID` | for Meta ads | Meta Pixel and `Lead` conversion events |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | recommended | GA4 |
 | `NEXT_PUBLIC_GOOGLE_ADS_ID` | for Google Ads | Site-wide Google Ads tag (`AW-...`) |

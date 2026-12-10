@@ -6,6 +6,7 @@ import { siteConfig } from '@/lib/site';
 const staticRoutes: { path: string; priority: number }[] = [
   { path: '', priority: 1 },
   { path: '/locations', priority: 0.9 },
+  { path: '/pulls', priority: 0.7 },
   { path: '/host-a-machine', priority: 0.8 },
   { path: '/machines', priority: 0.6 },
   { path: '/service-area', priority: 0.7 },
