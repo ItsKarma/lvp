@@ -35,6 +35,13 @@ export default function PrivacyPolicyPage() {
               We use this only to respond to your inquiry and evaluate whether your location is a fit.
             </p>
             <p>
+              When you share a photo on the Pull Wall, we collect the photo, the machine you pulled
+              it from, and the optional card name and first name or handle you enter. Every photo is
+              reviewed before it is posted. We remove location data and other hidden details from
+              every photo, and we only post it on this website. To have a photo taken down, contact
+              us.
+            </p>
+            <p>
               We also collect standard usage data such as pages visited, general location at the city
               or region level, device type, and how you interact with the site. We do not collect
               payment information through this website, and we do not knowingly collect personal

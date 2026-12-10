@@ -7,6 +7,7 @@ const columns = [
     heading: 'For Collectors',
     links: [
       { label: 'Find a Machine', href: '/locations' },
+      { label: 'Pull Wall', href: '/pulls' },
       { label: 'Our Pack Policy', href: '/authenticity' },
       { label: 'Support', href: '/support' },
     ],

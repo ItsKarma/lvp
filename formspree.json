@@ -24,6 +24,21 @@
           "to": "matt@lvpvending.com"
         }
       ]
+    },
+    "pullSubmission": {
+      "name": "Pull Wall Submission",
+      "fields": {
+        "machine": { "type": "text", "required": true },
+        "card": { "type": "text", "required": false },
+        "name": { "type": "text", "required": false },
+        "review": { "type": "text", "required": false }
+      },
+      "actions": [
+        {
+          "type": "email",
+          "to": "matt@lvpvending.com"
+        }
+      ]
     }
   }
 }

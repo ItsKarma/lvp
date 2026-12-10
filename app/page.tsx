@@ -12,10 +12,12 @@ import FAQ from '@/components/FAQ';
 import FeatureCard from '@/components/FeatureCard';
 import LocationCarousel from '@/components/LocationCarousel';
 import LocationList from '@/components/LocationList';
+import PullCard from '@/components/PullCard';
 import Section from '@/components/Section';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import { carouselSlides, machineLocations } from '@/lib/locations';
+import { approvedPulls } from '@/lib/pulls';
 import { siteConfig } from '@/lib/site';
 
 const buySteps = [
@@ -78,7 +80,12 @@ const faqSchema = {
   })),
 };
 
-export default function HomePage() {
+// The Pull Wall section refreshes when a pull is approved or removed; hourly is a fallback.
+export const dynamic = 'force-static';
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const latestPulls = await approvedPulls(4);
   return (
     <>
       <SiteHeader />
@@ -169,8 +176,31 @@ export default function HomePage() {
           </div>
         </Section>
 
+        {/* Pull Wall */}
+        <Section eyebrow="Pull Wall" title="Hits from our machines." width="wide">
+          {latestPulls.length > 0 ? (
+            <div className="flex flex-wrap justify-center gap-4 [&>*]:w-[calc(50%-0.5rem)] md:[&>*]:w-[calc(25%-0.75rem)]">
+              {latestPulls.map((pull) => (
+                <PullCard key={pull.id} pull={pull} sizes="(min-width: 1152px) 270px, (min-width: 768px) 24vw, 46vw" />
+              ))}
+            </div>
+          ) : (
+            <p className="mx-auto max-w-xl text-center text-lg leading-relaxed text-white/70">
+              Pulled something great from one of our machines? Share it and get it on the wall.
+            </p>
+          )}
+          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+            <CTA href="/pulls">
+              See the Pull Wall <ArrowRight size={16} />
+            </CTA>
+            <CTA href="/pulls#share" variant="ghost">
+              Share your pull
+            </CTA>
+          </div>
+        </Section>
+
         {/* FAQ */}
-        <Section eyebrow="Questions" title="Before you head out">
+        <Section panel eyebrow="Questions" title="Before you head out">
           <FAQ items={faqItems} />
           <p className="mx-auto mt-8 max-w-xl text-center text-sm text-white/55">
             Problem with a machine?{' '}
@@ -182,7 +212,7 @@ export default function HomePage() {
         </Section>
 
         {/* Businesses */}
-        <Section panel width="wide">
+        <Section width="wide">
           <div className="card-surface mx-auto flex max-w-4xl flex-col items-center gap-6 p-8 text-center md:flex-row md:p-10 md:text-left">
             <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-bolt/15 text-bolt">
               <Store size={26} />
