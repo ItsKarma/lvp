@@ -154,6 +154,17 @@ export const machineLocations: MachineLocation[] = [
     photo: placeholderPhoto,
     photoAlt: 'Placeholder graphic for Lehigh Valley International Airport. A machine is not pictured.',
   },
+  {
+    slug: 'whitehall-mini-mart',
+    name: 'Whitehall Mini Mart',
+    street: '3690 Lehigh St',
+    city: 'Whitehall',
+    state: 'PA',
+    postalCode: '18052',
+    comingSoon: true,
+    photo: placeholderPhoto,
+    photoAlt: 'Placeholder graphic for Whitehall Mini Mart. A machine is not pictured.',
+  },
 ];
 
 export interface CarouselSlide extends LocationPhoto {
