@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
     // Pull Wall photos live in Vercel Blob.
     remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
   },
+  async headers() {
+    return [
+      // Keep the Pull Wall review page out of search without naming it in robots.txt.
+      { source: "/pulls/review", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
   async redirects() {
     return [
       // Friendly aliases people may type or that we may print on flyers and ads.
