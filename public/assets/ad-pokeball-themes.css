@@ -12,9 +12,9 @@
      from --band-top to --band-bottom, red above it and white below.
      Ball Slim Wall's bar lines up with the black stripe on the slim wall
      machine's wrap: centered on the stripe (56%–66.5% of the 1080 × 1920
-     screen, measured from a photo of the ad on that machine) but 40% thinner. */
-  --band-top: 58.1%;
-  --band-bottom: 64.4%;
+     screen, measured from a photo of the ad on that machine) but about 20% thinner. */
+  --band-top: 57%;
+  --band-bottom: 65.5%;
   --seam: calc((var(--band-top) + var(--band-bottom)) / 2);
   /* Shared layout palette (ad-variants.css). */
   --base: var(--ink);
@@ -92,10 +92,10 @@
 [data-theme="pokeball"] .pokemon { font-size: 16cqw; margin: .6cqw 0 1cqw; }
 [data-theme="pokeball"] .cards { font-size: 11cqw; }
 [data-theme="pokeball"] .here { font-size: 12cqw; margin-top: .6cqw; }
-/* Ball Slim Wall: packs a little smaller, resting just above the button; TAP TO BUY! a little
+/* Ball Slim Wall: packs resting just above the button; TAP TO BUY! a little
    bigger so the white half carries more weight. */
 [data-theme="pokeball"]:not([data-variant="tower"]) .product { top: 37.5%; height: 18.5%; }
-[data-theme="pokeball"]:not([data-variant="tower"]) .packs { scale: 1; }
+[data-theme="pokeball"]:not([data-variant="tower"]) .packs { scale: 1.1; }
 [data-theme="pokeball"]:not([data-variant="tower"]) .product-tag { bottom: -111%; }
 [data-theme="pokeball"]:not([data-variant="tower"]) .tap { font-size: 11cqw; }
 [data-theme="pokeball"]:not([data-variant="tower"]) .purchase { font-size: 16cqw; }

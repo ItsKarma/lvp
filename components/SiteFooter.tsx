@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Phone } from 'lucide-react';
+import InstagramIcon from '@/components/InstagramIcon';
 import Logo from '@/components/Logo';
 import { siteConfig } from '@/lib/site';
 
@@ -42,6 +44,22 @@ export default function SiteFooter() {
               {siteConfig.tagline} Locally owned, locally serviced, and operated by{' '}
               {siteConfig.parentCompany}.
             </p>
+            <div className="mt-5 space-y-2.5 text-sm">
+              <a
+                href={siteConfig.phoneHref}
+                className="flex items-center gap-2 text-white/70 transition-colors hover:text-white"
+              >
+                <Phone size={15} className="text-bolt" /> {siteConfig.phone}
+              </a>
+              <a
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noopener"
+                className="flex items-center gap-2 text-white/70 transition-colors hover:text-white"
+              >
+                <InstagramIcon size={15} className="text-bolt" /> {siteConfig.instagramHandle}
+              </a>
+            </div>
           </div>
 
           {columns.map((column) => (

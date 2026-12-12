@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Mail } from 'lucide-react';
 import HostLeadForm from '@/components/HostLeadForm';
+import InstagramIcon from '@/components/InstagramIcon';
 import Section from '@/components/Section';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
@@ -45,6 +46,15 @@ export default function ContactPage() {
               </a>
               .
             </p>
+            <a
+              href={siteConfig.instagram}
+              target="_blank"
+              rel="noopener"
+              className="mt-4 inline-flex items-center gap-2 font-semibold text-white/80 hover:text-white"
+            >
+              <InstagramIcon size={18} className="text-bolt" />
+              Follow us on Instagram {siteConfig.instagramHandle}
+            </a>
             <p className="mt-6 inline-flex items-center gap-2 text-sm text-white/55">
               <Mail size={16} className="text-bolt" />
               Machine already installed and having an issue? Use our support page.
