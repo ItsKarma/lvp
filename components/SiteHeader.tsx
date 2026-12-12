@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import Logo from '@/components/Logo';
+import { siteConfig } from '@/lib/site';
 
 const navItems = [
   { label: 'Pull Wall', href: '/pulls' },
@@ -44,6 +45,14 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <a
+            href={siteConfig.phoneHref}
+            aria-label={`Call ${siteConfig.phone}`}
+            className="flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-white/80 transition-colors hover:text-white"
+          >
+            <Phone size={15} className="text-bolt" />
+            <span className="hidden xl:inline">{siteConfig.phone}</span>
+          </a>
           <Link
             href={primaryItem.href}
             aria-current={isCurrent(pathname, primaryItem.href) ? 'page' : undefined}
@@ -53,16 +62,25 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((open) => !open)}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white lg:hidden"
-        >
-          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={siteConfig.phoneHref}
+            aria-label={`Call ${siteConfig.phone}`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-bolt"
+          >
+            <Phone size={20} />
+          </a>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-white"
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {isMenuOpen && (
@@ -89,6 +107,12 @@ export default function SiteHeader() {
             >
               {primaryItem.label}
             </Link>
+            <a
+              href={siteConfig.phoneHref}
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 font-semibold text-white/85"
+            >
+              <Phone size={16} className="text-bolt" /> {siteConfig.phone}
+            </a>
           </div>
         </nav>
       )}

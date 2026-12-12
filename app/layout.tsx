@@ -59,6 +59,8 @@ const organizationSchema = {
   url: siteConfig.url,
   image: `${siteConfig.url}/opengraph-image`,
   email: siteConfig.email,
+  telephone: '+1-610-835-5924',
+  sameAs: [siteConfig.instagram],
   parentOrganization: { '@type': 'Organization', name: siteConfig.parentCompany },
   description,
   areaServed: [

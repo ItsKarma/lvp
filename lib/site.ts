@@ -9,6 +9,8 @@ export const siteConfig = {
   /** Shown as written; phoneHref is the dialable form. */
   phone: '610-835-5924',
   phoneHref: 'tel:+16108355924',
+  instagram: 'https://www.instagram.com/lehighvalleypokemon',
+  instagramHandle: '@lehighvalleypokemon',
   tagline: 'Sealed Pokémon packs from vending machines across the Lehigh Valley.',
   /** Share of net sales (the sale price before tax) paid to the location host. */
   revenueSharePercent: 10,

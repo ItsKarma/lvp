@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Phone } from 'lucide-react';
 import Section from '@/components/Section';
 import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
@@ -49,6 +50,12 @@ export default function SupportPage() {
               className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-bolt px-6 py-4 text-sm font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:bg-bolt-600"
             >
               Email Support
+            </a>
+            <a
+              href={siteConfig.phoneHref}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 px-6 py-4 text-sm font-bold uppercase tracking-[0.06em] text-white transition-colors hover:border-bolt/60"
+            >
+              <Phone size={16} className="text-bolt" /> Call {siteConfig.phone}
             </a>
             <p className="mt-5 text-sm text-white/55">
               Direct email:{' '}
