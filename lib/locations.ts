@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 import fifteenthSunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
 import allentownFarmersMarketPhoto from '@/public/location-photos/LVPAllentownFarmersMarket.jpeg';
 import barbershopEastPhoto from '@/public/location-photos/LVPBarbershopEast.jpeg';
+import barbershopEastWidePhoto from '@/public/location-photos/LVPBarbershopEastWide.jpeg';
 import gravityVaultPhoto from '@/public/location-photos/LVPGravityVault.jpeg';
 import gravityVaultWidePhoto from '@/public/location-photos/LVPGravityVaultWide.jpeg';
 import hamiltonSunocoPhoto from '@/public/location-photos/LVPHamiltonSunoco.jpeg';
@@ -131,6 +132,12 @@ export const machineLocations: MachineLocation[] = [
     postalCode: '18109',
     photo: barbershopEastPhoto,
     photoAlt: 'Pokémon card vending machine at Lehigh Valley Barbershop East',
+    morePhotos: [
+      {
+        photo: barbershopEastWidePhoto,
+        alt: 'Pokémon card vending machine under the barbershop sign at Lehigh Valley Barbershop East',
+      },
+    ],
   },
   {
     slug: 'here-and-gone',
