@@ -1,21 +1,52 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type TouchEvent, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { CarouselSlide } from '@/lib/locations';
 
 const SLIDE_MS = 5000;
+/** Shorter sideways drags count as taps, not swipes. */
+const SWIPE_MIN_PX = 40;
+
+/** Arrows only show when the main pointer is a mouse or trackpad; touchscreens swipe. */
+const arrowClass =
+  'absolute top-1/2 hidden size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/70 hover:text-bolt pointer-fine:flex';
 
 /**
- * Crossfading photos of the machines at each location. Pauses while hovered or
- * focused, and stays on one photo for visitors who prefer reduced motion.
+ * Crossfading photos of the machines at each location. Swipe on touchscreens, or
+ * use the arrows with a mouse. Pauses while hovered, focused, or touched, and stays on one photo for visitors who prefer reduced motion.
  */
 export default function LocationCarousel({ slides }: { slides: CarouselSlide[] }) {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  const step = (delta: number) => setCurrent((index) => (index + delta + slides.length) % slides.length);
+
+  const handleTouchStart = (event: TouchEvent) => {
+    const touch = event.touches[0];
+    // A second finger means a pinch, not a swipe.
+    touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+    setPaused(true);
+  };
+
+  const handleTouchEnd = (event: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (event.touches.length === 0) setPaused(false);
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) >= SWIPE_MIN_PX && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  };
+
+  const handleTouchCancel = () => {
+    touchStart.current = null;
+    setPaused(false);
+  };
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,11 +66,14 @@ export default function LocationCarousel({ slides }: { slides: CarouselSlide[] }
 
   return (
     <div
-      className="relative h-full w-full"
+      className="relative h-full w-full touch-pan-y touch-pinch-zoom"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
       aria-roledescription="carousel"
       aria-label="Our machines at their locations"
     >
@@ -61,6 +95,22 @@ export default function LocationCarousel({ slides }: { slides: CarouselSlide[] }
       ))}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
+
+      {slides.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous photo"
+            className={`${arrowClass} left-3`}
+          >
+            <ChevronLeft size={22} />
+          </button>
+          <button type="button" onClick={() => step(1)} aria-label="Next photo" className={`${arrowClass} right-3`}>
+            <ChevronRight size={22} />
+          </button>
+        </>
+      )}
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
         <Link
