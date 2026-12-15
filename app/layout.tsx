@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import GoogleAdsTag from '@/components/GoogleAdsTag';
@@ -7,8 +7,22 @@ import MetaPixel from '@/components/MetaPixel';
 import { siteConfig } from '@/lib/site';
 import './globals.css';
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
-const outfit = Outfit({ variable: '--font-outfit', subsets: ['latin'], weight: ['600', '700', '800'] });
+// Geist and Outfit (latin, variable weight) are kept in the repo so builds never download fonts.
+// Source: @fontsource-variable/geist and @fontsource-variable/outfit 5.3.1; SIL OFL 1.1 (app/fonts/*-OFL.txt).
+const geistSans = localFont({
+  src: './fonts/geist-latin-variable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-geist-sans',
+  display: 'swap',
+});
+const outfit = localFont({
+  src: './fonts/outfit-latin-variable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-outfit',
+  display: 'swap',
+});
 
 const title = 'Pokémon Card Vending Machines in the Lehigh Valley';
 const description =
