@@ -12,7 +12,7 @@ const SWIPE_MIN_PX = 40;
 
 /** Arrows only show when the main pointer is a mouse or trackpad; touchscreens swipe. */
 const arrowClass =
-  'absolute top-1/2 hidden size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/45 text-white transition-colors hover:bg-black/70 hover:text-bolt pointer-fine:flex';
+  'absolute top-1/2 hidden size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white ring-1 ring-white/50 transition-colors hover:bg-black/80 hover:text-bolt pointer-fine:flex';
 
 /**
  * Crossfading photos of the machines at each location. Swipe on touchscreens, or
