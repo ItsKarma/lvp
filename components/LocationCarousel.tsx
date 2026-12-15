@@ -16,7 +16,8 @@ const arrowClass =
 
 /**
  * Crossfading photos of the machines at each location. Swipe on touchscreens, or
- * use the arrows with a mouse. Pauses while hovered, focused, or touched, and stays on one photo for visitors who prefer reduced motion.
+ * use the arrows with a mouse. Pauses while hovered, focused, or touched, and
+ * stays on one photo for visitors who prefer reduced motion.
  */
 export default function LocationCarousel({ slides }: { slides: CarouselSlide[] }) {
   const [current, setCurrent] = useState(0);
@@ -36,7 +37,7 @@ export default function LocationCarousel({ slides }: { slides: CarouselSlide[] }
   const handleTouchEnd = (event: TouchEvent) => {
     const start = touchStart.current;
     touchStart.current = null;
-    if (event.touches.length === 0) setPaused(false);
+    setPaused(false);
     if (!start) return;
     const dx = event.changedTouches[0].clientX - start.x;
     const dy = event.changedTouches[0].clientY - start.y;
