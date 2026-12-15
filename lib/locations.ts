@@ -11,6 +11,8 @@ import northamptonExxonPhoto from '@/public/location-photos/LVPNorthamptonExxon.
 import placeholderPhoto from '@/public/location-photos/placeholder.svg';
 import smpSteaksPhoto from '@/public/location-photos/LVPSMPSteaks.jpeg';
 import smpSteaksWidePhoto from '@/public/location-photos/LVPSMPSteaksWide.jpeg';
+import whitehallMiniMartPhoto from '@/public/location-photos/LVPWhitehallMiniMart.jpeg';
+import whitehallMiniMartWidePhoto from '@/public/location-photos/LVPWhitehallMiniMartWide.jpeg';
 
 export interface MachineLocation {
   /** URL path segment: /locations/<slug>. Give Google this full URL. */
@@ -75,6 +77,22 @@ export const machineLocations: MachineLocation[] = [
     postalCode: '18104',
     photo: allentownFarmersMarketPhoto,
     photoAlt: 'Pokémon card vending machine at Allentown Farmers Market',
+  },
+  {
+    slug: 'whitehall-mini-mart',
+    name: 'Whitehall Mini Mart',
+    street: '3690 Lehigh St',
+    city: 'Whitehall',
+    state: 'PA',
+    postalCode: '18052',
+    photo: whitehallMiniMartPhoto,
+    photoAlt: 'Pokémon card vending machine at Whitehall Mini Mart',
+    morePhotos: [
+      {
+        photo: whitehallMiniMartWidePhoto,
+        alt: 'Pokémon card vending machine inside Whitehall Mini Mart',
+      },
+    ],
   },
   {
     slug: 'northampton-exxon',
@@ -160,17 +178,6 @@ export const machineLocations: MachineLocation[] = [
     comingSoon: true,
     photo: placeholderPhoto,
     photoAlt: 'Placeholder graphic for Lehigh Valley International Airport. A machine is not pictured.',
-  },
-  {
-    slug: 'whitehall-mini-mart',
-    name: 'Whitehall Mini Mart',
-    street: '3690 Lehigh St',
-    city: 'Whitehall',
-    state: 'PA',
-    postalCode: '18052',
-    comingSoon: true,
-    photo: placeholderPhoto,
-    photoAlt: 'Placeholder graphic for Whitehall Mini Mart. A machine is not pictured.',
   },
 ];
 
