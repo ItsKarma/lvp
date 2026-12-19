@@ -58,6 +58,8 @@ public/        Static assets
 | `/locations` | Every machine location (`/find-a-machine` redirects here) |
 | `/locations/[slug]` | One page per machine, generated from `lib/locations.ts` |
 | `/assets` | Screen-ad library with previews and export instructions (not indexed) |
+| `/assets/host-flyer` | Printable leave-behind flyer for store owners, full Letter page; Print button saves a PDF (not indexed) |
+| `/assets/host-flyer/half` | Same flyer as two half-letter copies on one landscape sheet, to cut in half (not indexed) |
 | `/service-area/[city]` | Local SEO pages generated from `lib/serviceCities.ts` |
 
 ## Editable machine ads
