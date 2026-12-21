@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from 'next/image';
 import { Check, MapPin, Plane } from 'lucide-react';
 import { siteConfig } from '@/lib/site';
+import airportPhoto from '@/public/flyers/host-flyer-abe-airport.jpg';
 import farmersMarketPhoto from '@/public/flyers/host-flyer-allentown-farmers-market.jpg';
 import smpPhoto from '@/public/location-photos/LVPSMPSteaks.jpeg';
 import sunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
@@ -34,8 +35,7 @@ const photos: { photo: StaticImageData | null; alt: string; name: string; street
     street: 'Chew St, Allentown',
   },
   {
-    // Install is scheduled; swap in the real photo once the machine is placed.
-    photo: null,
+    photo: airportPhoto,
     alt: 'Lehigh Valley Pokémon card machine at ABE International Airport',
     name: 'ABE International Airport',
     street: 'Airport Rd, Allentown',
