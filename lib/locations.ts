@@ -1,7 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import abeAirportPhoto from '@/public/location-photos/LVPABEAirport.jpeg';
 import abeAirportConcoursePhoto from '@/public/location-photos/LVPABEAirportConcourse.jpeg';
-import abeAirportWidePhoto from '@/public/location-photos/LVPABEAirportWide.jpeg';
 import fifteenthSunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
 import allentownFarmersMarketPhoto from '@/public/location-photos/LVPAllentownFarmersMarket.jpeg';
 import barbershopEastPhoto from '@/public/location-photos/LVPBarbershopEast.jpeg';
@@ -181,11 +180,6 @@ export const machineLocations: MachineLocation[] = [
     photo: abeAirportPhoto,
     photoAlt: 'Pokémon card vending machine at Lehigh Valley International Airport',
     morePhotos: [
-      {
-        photo: abeAirportWidePhoto,
-        alt: 'Pokémon card vending machine beside the kids’ play area at Lehigh Valley International Airport',
-        position: '80% 50%',
-      },
       {
         photo: abeAirportConcoursePhoto,
         alt: 'Pokémon card vending machine along the terminal concourse at Lehigh Valley International Airport',
