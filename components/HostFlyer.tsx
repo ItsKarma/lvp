@@ -212,7 +212,7 @@ export default function HostFlyer({ size = 'letter' }: { size?: FlyerSize }) {
           <h2 className={`display m-0 font-bold text-ink-800 ${s.listTitle}`}>What you get</h2>
           <ul className={`m-0 flex list-none flex-col gap-1.5 p-0 leading-snug ${s.body}`}>
             <CheckItem size={s.check}>
-              <b>{siteConfig.revenueSharePercent}% of sales</b>, paid to you
+              <b>{siteConfig.revenueSharePercent}% of sales</b>, paid monthly
             </CheckItem>
             <CheckItem size={s.check}>Freestanding or wall-mounted, your pick</CheckItem>
             <CheckItem size={s.check}>
