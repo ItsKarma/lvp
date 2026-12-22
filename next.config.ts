@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     return [
       // Keep the Pull Wall review page out of search without naming it in robots.txt.
       { source: "/pulls/review", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Internal creative assets and printable flyers: keep them out of search results.
+      { source: "/assets", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/assets/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
   async redirects() {

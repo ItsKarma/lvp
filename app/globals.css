@@ -84,3 +84,48 @@ body {
   background-clip: text;
   color: transparent;
 }
+
+/* Printable flyers under /assets/host-flyer: edge to edge on US Letter. The full-page
+   flyer prints portrait; the half-sheet page prints two flyers side by side, landscape. */
+@page host-flyer-letter {
+  size: letter;
+  margin: 0;
+}
+
+@page host-flyer-half {
+  size: letter landscape;
+  margin: 0;
+}
+
+@media print {
+  html:has(.host-flyer-print),
+  html:has(.host-flyer-print) body {
+    background: #fff;
+    color-scheme: light;
+  }
+
+  .host-flyer-page {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .host-flyer-toolbar {
+    display: none;
+  }
+
+  .host-flyer-print {
+    margin: 0;
+    box-shadow: none;
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .host-flyer-letter .host-flyer-print {
+    page: host-flyer-letter;
+  }
+
+  .host-flyer-half .host-flyer-print {
+    page: host-flyer-half;
+  }
+}

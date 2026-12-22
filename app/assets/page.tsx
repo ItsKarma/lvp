@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Printer } from 'lucide-react';
 import { ads, adCategories, adGroups } from '@/public/assets/ad-catalog';
 import AdGroupTile from '@/components/AdGroupTile';
 
@@ -20,6 +20,21 @@ export default function AssetsPage() {
         {ads.length} displays in {adGroups.length} collections, with local exports in 5, 10, 15, 30, 45, or 60 seconds.
         Rendered videos stay in the Git-ignored exports folder; website downloads are not currently hosted.
       </p>
+      <section className="mt-14" aria-labelledby="category-print">
+        <h2 id="category-print" className="display text-3xl">Print</h2>
+        <p className="mt-2 text-white/60">Flyers to print or save as PDF.</p>
+        <Link
+          href="/assets/host-flyer"
+          className="card-surface mt-6 flex max-w-md items-center justify-between gap-4 p-5 hover:border-bolt/60"
+        >
+          <span>
+            <span className="block font-bold">Host flyer</span>
+            <span className="block text-sm text-white/60">One-page leave-behind for store owners (Letter)</span>
+          </span>
+          <Printer size={20} className="shrink-0 text-bolt" aria-hidden="true" />
+        </Link>
+      </section>
+
       {adCategories.map((category) => {
         const groups = adGroups.filter((group) => group.category === category.id);
         return (
