@@ -14,11 +14,11 @@ import sunocoPhoto from '@/public/location-photos/LVP15thSunoco.jpeg';
 /** Update this as the fleet grows. Keep it a round "N+" number. */
 const LOCATIONS_LINE = '10+ locations across the Lehigh Valley';
 
-/** Matt's direct line for owner outreach (not the public 610 number on the site). */
+/** The flyer uses the public site number, which reaches the AI phone agent. */
 const CONTACT = {
   name: 'Matt Karmazyn',
   title: `Owner, ${siteConfig.name}`,
-  phone: '484-393-5276',
+  phone: siteConfig.phone,
   email: 'matt@lvpvending.com',
 };
 
