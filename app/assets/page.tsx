@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, Printer } from 'lucide-react';
 import { ads, adCategories, adGroups } from '@/public/assets/ad-catalog';
+import { packIcons, headers, headerMachines, iconFile, headerFile } from '@/public/assets/still-catalog';
 import AdGroupTile from '@/components/AdGroupTile';
 
 export default function AssetsPage() {
@@ -33,6 +34,26 @@ export default function AssetsPage() {
           </span>
           <Printer size={20} className="shrink-0 text-bolt" aria-hidden="true" />
         </Link>
+      </section>
+
+      <section className="mt-14" aria-labelledby="category-stills">
+        <h2 id="category-stills" className="display text-3xl">Machine Images</h2>
+        <p className="mt-2 text-white/60">Still images to download and upload to a machine.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {[
+            { href: '/assets/pack-icons', title: 'Pack icons', note: `${packIcons.length} product images`, src: iconFile(packIcons[0]) },
+            { href: '/assets/headers', title: 'Machine headers', note: `${headers.length} designs, sized for VTM and BuzzBot`, src: headerFile(headers[0], headerMachines[0]) },
+          ].map((tile) => (
+            <Link key={tile.href} href={tile.href} className="card-surface overflow-hidden hover:border-bolt/60">
+              {/* eslint-disable-next-line @next/next/no-img-element -- shown exactly as exported */}
+              <img src={tile.src} alt="" className="h-40 w-full bg-white object-contain" />
+              <span className="block p-4">
+                <span className="block font-bold">{tile.title}</span>
+                <span className="block text-sm text-white/60">{tile.note}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {adCategories.map((category) => {

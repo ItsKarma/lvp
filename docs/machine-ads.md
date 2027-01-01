@@ -315,3 +315,19 @@ visually checking every new design or testing physical-machine compatibility.
 Keep the catalog, editable art, tests, and this guide in source control.
 Keep local MP4s out. Revisit hosting/download UI together when Blob storage is
 actually implemented, rather than restoring links to missing public files.
+
+## Still images: pack icons and machine headers
+
+`/assets/pack-icons` has product images and `/assets/headers` has the strip shown above
+the products on a machine. Unlike the MP4s, these rendered files are committed, so they
+can be downloaded straight from the site.
+
+- Edit names, copy, and colors in [still-catalog.js](../public/assets/still-catalog.js);
+  the SVG artwork is in [still-art.js](../public/assets/still-art.js).
+- Render with `npm run export:stills`, or one design with
+  `npm run export:stills -- mystery-3-pack` (headers: `header-classic`). No server needed.
+  Set `CHROMIUM_PATH` to use a browser other than Playwright's own.
+- Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
+- Headers keep the ratio of the images they replace: VTM 1942 x 809, and BuzzBot
+  1024 x 734 (rendered at double size, 2048 x 1468).
+- The artwork is original. Do not add official card backs, logos, characters, or the Poké Ball.
