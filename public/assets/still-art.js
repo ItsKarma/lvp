@@ -91,13 +91,14 @@ export function headerHtml(header, machine) {
   const { width: W, height: H } = machine;
   const wide = machine.id === 'vtm';
   // [left, top, scale] for the headline; [left, top, height, turn] for each pack.
-  const [left, top, scale] = wide ? [84, 184, 2] : [26, 236, 1];
+  const [left, top, scale] = wide ? [84, 168, 2] : [26, 228, 1];
   const places = wide
     ? [[1000, 144, 540, -9], [1500, 144, 540, 9], [1244, 100, 610, 0]]
     : [[474, 208, 330, -9], [792, 208, 330, 9], [630, 182, 374, 0]];
-  const line = (text, color, size, height, pad, indent) => `<span style="background:${color};font-size:${size}px;line-height:${height};padding:0 ${pad}px;margin-left:${indent}px">${text}</span>`;
+  // `above` adds room for the accent on É, which is taller than the other letters.
+  const line = (text, color, size, height, pad, indent, above = 0) => `<span style="background:${color};font-size:${size}px;line-height:${height};padding:${above}px ${pad}px 0;margin-left:${indent}px">${text}</span>`;
   return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden">${backdrop(W, H, wide)}
     <div class="label" style="left:${left}px;top:${top}px;transform:rotate(-6deg) scale(${scale});transform-origin:0 0">
-      ${line(header.lines[0], BLACK, 50, 1.3, 22, 30)}${line(header.lines[1], RED, 104, 1.22, 24, 0)}${line(header.lines[2], BLACK, 56, 1.3, 22, 30)}</div>
+      ${line(header.lines[0], BLACK, 50, 1.3, 22, 30)}${line(header.lines[1], RED, 104, 1.22, 24, 0, 16)}${line(header.lines[2], BLACK, 56, 1.3, 22, 30)}</div>
     ${header.packs.map((file, i) => `<img class="photo" src="still:${file}" style="left:${places[i][0]}px;top:${places[i][1]}px;height:${places[i][2]}px;transform:rotate(${places[i][3]}deg)">`).join('')}</div>`;
 }
