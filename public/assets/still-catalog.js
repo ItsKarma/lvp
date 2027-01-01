@@ -27,6 +27,7 @@ export const headers = [
   {
     id: 'classic', title: 'Classic Red', note: 'Delta Reign, 30th Celebration and Prismatic Evolutions',
     lines: ['BUY', 'POKÉMON', 'CARDS HERE!'],
+    tagline: ['AUTHENTIC', 'SEALED', 'READY TO RIP'],
     packs: ['booster_delta_reign.jpg', 'booster_prismatic_evolutions.jpg', 'booster_30th celebration.jpg'],
   },
 ];
