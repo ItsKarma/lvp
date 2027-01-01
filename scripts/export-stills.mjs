@@ -1,11 +1,12 @@
 // Renders the pack icons and machine headers to PNG/JPG under public/assets. No server needed.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { packIcons, headers, headerMachines, iconSize, iconFile, headerFile } from '../public/assets/still-catalog.js';
 import { iconSvg, headerSvg } from '../public/assets/still-art.js';
 
-const root = new URL('../public', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../public', import.meta.url));
 const only = process.argv[2];
 const font = (await readFile(`${root}/assets/fonts/barlow-condensed-latin-900-italic.woff2`)).toString('base64');
 const style = `<style>@font-face{font-family:Head;src:url(data:font/woff2;base64,${font});font-weight:900;font-style:italic}

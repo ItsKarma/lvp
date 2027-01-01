@@ -33,7 +33,7 @@ export default function HeadersPage() {
                 />
                 <figcaption className="mt-2 text-sm text-white/60">
                   {machine.title}, {machine.width * machine.scale} × {machine.height * machine.scale}{' '}
-                  <a href={headerFile(header, machine)} download className="ml-2 font-semibold text-bolt underline">Download</a>
+                  <a href={headerFile(header, machine)} download aria-label={`Download ${header.title} for ${machine.title}`} className="ml-2 font-semibold text-bolt underline">Download</a>
                 </figcaption>
               </figure>
             ))}

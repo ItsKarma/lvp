@@ -24,8 +24,8 @@ export default function PackIconsPage() {
               <h2 className="font-bold">{icon.title}</h2>
               <p className="text-sm text-white/60">{icon.note}</p>
               <p className="mt-3 flex gap-4 text-sm font-semibold text-bolt">
-                <a href={iconFile(icon)} download className="underline">PNG</a>
-                <a href={iconFile(icon, 'jpg')} download className="underline">JPG</a>
+                <a href={iconFile(icon)} download aria-label={`PNG, ${icon.title}`} className="underline">PNG</a>
+                <a href={iconFile(icon, 'jpg')} download aria-label={`JPG, ${icon.title}`} className="underline">JPG</a>
               </p>
             </div>
           </article>

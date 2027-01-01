@@ -327,6 +327,8 @@ can be downloaded straight from the site.
 - Render with `npm run export:stills`, or one design with
   `npm run export:stills -- mystery-3-pack` (headers: `header-classic`). No server needed.
   Set `CHROMIUM_PATH` to use a browser other than Playwright's own.
+- The Japanese pack text uses the computer's own Japanese font (built into macOS; install
+  Noto Sans JP elsewhere). Without one it may render as empty boxes.
 - Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
 - Headers keep the ratio of the images they replace: VTM 1942 x 809, and BuzzBot
   1024 x 734 (rendered at double size, 2048 x 1468).
