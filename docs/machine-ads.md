@@ -331,7 +331,9 @@ can be downloaded straight from the site.
   (left, right, front) and render again.
 - Headers keep the ratio of the images they replace: VTM 1942 x 809, and BuzzBot
   1024 x 734 (rendered at double size, 2048 x 1468).
-- Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
+- Icons match the booster photos' shape, 525 x 1000 (rendered at double size, 1050 x 2000),
+  and are cropped to the pack with only a sliver of margin. Each has a transparent PNG and
+  a white-background JPG.
 - `dela-gothic-one-mystery.woff2` holds only the letters in "ミステリーパック". Other Japanese
   text needs a new subset of Dela Gothic One.
 - Style: flat black, red, and white with Anton lettering; English packs use blue, Japanese packs use red. No foil shine or starbursts.

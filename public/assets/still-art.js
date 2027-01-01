@@ -5,8 +5,8 @@ const BLACK = '#111';
 
 // Packs sold by language get a colored circle; plain mystery packs have none.
 const languages = {
-  english: { color: '#1f55d6', top: 92, size: 470 },
-  japanese: { color: RED, top: 134, size: 430, heading: 'ミステリーパック' },
+  english: { color: '#1f55d6', top: 112, size: 480 },
+  japanese: { color: RED, top: 148, size: 460, heading: 'ミステリーパック' },
 };
 
 export const stillCss = `
@@ -23,29 +23,35 @@ const edge = (from, flat, tip) => Array.from({ length: teeth + 1 }, (_, i) => {
 });
 const zigzag = `polygon(${[...edge(false, 1.3, 0), ...edge(true, 98.7, 100)].join(',')})`;
 
-// One black pack, 532 x 940, centered on x, y.
-function pack({ x, y, scale = 1, turn = 0, language, lines }) {
+// One black pack, 532 x 1020, centered on x, y.
+function pack({ x, y, scale = 1, turn = 0, language, lines, shadow }) {
   const look = languages[language];
   const crimp = (side) => `<div class="a" style="left:0;right:0;${side}:0;height:52px;background:repeating-linear-gradient(90deg,#0000 0 8px,#333 8px 10px)"></div>`;
   const mark = look
-    ? `${look.heading ? `<div class="a" style="left:0;right:0;top:66px;text-align:center;font:48px/1 Dela;color:#fff">${look.heading}</div>` : ''}
+    ? `${look.heading ? `<div class="a" style="left:0;right:0;top:76px;text-align:center;font:48px/1 Dela;color:#fff">${look.heading}</div>` : ''}
        <div class="a" style="left:${261 - look.size / 2}px;top:${look.top}px;width:${look.size}px;height:${look.size}px;border-radius:50%;background:${look.color}"></div>
        <div class="a" style="left:0;right:0;top:${look.top + look.size / 2 - 243}px;text-align:center;font-size:${look.size * 0.93}px;line-height:${486 / (look.size * 0.93)};color:#fff">?</div>`
-    : '<div class="a" style="left:0;right:0;top:36px;text-align:center;font-size:644px;line-height:1;color:#fff">?</div>';
-  const label = lines ? `<div class="label" style="left:50%;top:${look ? 606 : 614}px;transform:translateX(-50%) rotate(-6deg)">
-      <span style="background:${look ? '#fff' : RED};color:${look ? BLACK : '#fff'};font-size:${look ? 116 : 128}px;line-height:1.24;padding:0 32px">${lines[0]}</span>
+    : '<div class="a" style="left:0;right:0;top:40px;text-align:center;font-size:690px;line-height:1;color:#fff">?</div>';
+  const label = lines ? `<div class="label" style="left:50%;top:${look ? 664 : 672}px;transform:translateX(-50%) rotate(-6deg)">
+      <span style="background:${look ? '#fff' : RED};color:${look ? BLACK : '#fff'};font-size:${look ? 114 : 126}px;line-height:1.24;padding:0 32px">${lines[0]}</span>
       <span style="background:${look ? look.color : '#fff'};color:${look ? '#fff' : BLACK};font-size:70px;line-height:1.34;padding:0 32px;margin-left:auto;margin-right:${look ? 0 : 44}px">${lines[1]}</span></div>` : '';
-  return `<div class="a" style="left:${x - 266}px;top:${y - 470}px;width:532px;height:940px;transform:rotate(${turn}deg) scale(${scale});filter:drop-shadow(0 8px 12px #0005)">
+  return `<div class="a" style="left:${x - 266}px;top:${y - 510}px;width:532px;height:1020px;transform:rotate(${turn}deg) scale(${scale})${shadow ? ';filter:drop-shadow(0 0 9px #0009)' : ''}">
     <div class="a" style="inset:0;background:#565656;clip-path:${zigzag}"></div>
     <div class="a" style="inset:5px;background:#161616;clip-path:${zigzag}">${crimp('top')}${crimp('bottom')}${mark}</div>${label}</div>`;
 }
 
+// Fills the 525 x 1000 frame with a sliver of margin. Bundles are a stepped stack, which
+// keeps the same outline shape as a single pack; a fan would leave empty space.
 export function iconHtml(icon) {
-  const { language, lines } = icon;
-  if (icon.count === 1) return pack({ x: 500, y: 495, language, lines });
-  return pack({ x: 298, y: 525, scale: 0.77, turn: -11, language })
-    + pack({ x: 702, y: 525, scale: 0.77, turn: 11, language })
-    + pack({ x: 500, y: 490, scale: 0.94, language, lines });
+  const { count, language, lines } = icon;
+  const full = 0.972;
+  if (count === 1) return pack({ x: 262.5, y: 500, scale: full, language, lines });
+  const scale = full * 0.8;
+  const spare = [532 * (full - scale) / 2, 1020 * (full - scale) / 2];
+  return Array.from({ length: count }, (_, i) => {
+    const step = 1 - 2 * i / (count - 1); // 1 = back pack, top right; -1 = front pack, bottom left
+    return pack({ x: 262.5 + spare[0] * step, y: 500 - spare[1] * step, scale, language, lines: i === count - 1 && lines, shadow: i > 0 });
+  }).join('');
 }
 
 // Repeatable random numbers, so every export is identical.

@@ -1,7 +1,11 @@
 // Still images for the machines: product icons and the header strip above the product grid.
 // still-art.js lays them out as HTML; `npm run export:stills` renders the files.
 
-export const iconSize = 1000;
+// Same shape as the booster photos in public/, which are cropped right to the pack.
+export const iconWidth = 525;
+export const iconHeight = 1000;
+// Rendered at double size so they stay sharp on the machine.
+export const iconScale = 2;
 
 export const packIcons = [
   { id: 'mystery-pack', title: 'Mystery Pack', note: 'One pack', count: 1, lines: ['MYSTERY', 'PACK'] },

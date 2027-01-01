@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { packIcons, headers, headerMachines, iconSize, iconFile, headerFile } from '../public/assets/still-catalog.js';
+import { packIcons, headers, headerMachines, iconWidth, iconHeight, iconScale, iconFile, headerFile } from '../public/assets/still-catalog.js';
 import { iconHtml, headerHtml, stillCss } from '../public/assets/still-art.js';
 
 const root = fileURLToPath(new URL('../public', import.meta.url));
@@ -13,7 +13,7 @@ const face = async (name, file) => `@font-face{font-family:${name};src:url(${awa
 const style = `<style>${await face('Anton', 'anton-latin.woff2')}${await face('Dela', 'dela-gothic-one-mystery.woff2')}${stillCss}</style>`;
 
 const jobs = [
-  ...packIcons.map((icon) => ({ id: icon.id, html: iconHtml(icon), width: iconSize, height: iconSize, scale: 1, file: iconFile(icon), jpg: iconFile(icon, 'jpg') })),
+  ...packIcons.map((icon) => ({ id: icon.id, html: iconHtml(icon), width: iconWidth, height: iconHeight, scale: iconScale, file: iconFile(icon), jpg: iconFile(icon, 'jpg') })),
   ...headers.flatMap((header) => headerMachines.map((machine) => ({
     id: `header-${header.id}`, html: headerHtml(header, machine), width: machine.width, height: machine.height, scale: machine.scale, file: headerFile(header, machine),
   }))),
