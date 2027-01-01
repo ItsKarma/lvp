@@ -97,7 +97,7 @@ function backdrop(W, H, wide) {
   const fill = (id) => `<rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#m${id})"/>`;
   return `<svg class="a" style="left:0;top:0" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
     <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="3.6" fill="#bdbdbd"/></pattern>${dots(1, 0, 0)}${dots(2, 1, 1)}</defs>
-    <rect width="${W}" height="${H}" fill="#f7f7f7"/>${streaks}${fill(1)}${fill(2)}${stripes}</svg>`;
+    <rect width="${W}" height="${H}" fill="#fff"/>${streaks}${fill(1)}${fill(2)}${stripes}</svg>`;
 }
 
 export function headerHtml(header, machine) {
