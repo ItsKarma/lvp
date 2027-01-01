@@ -13,7 +13,7 @@ export default function HeadersPage() {
       </Link>
       <h1 className="display mt-12 text-5xl md:text-6xl">Machine headers</h1>
       <p className="mt-5 max-w-2xl text-lg text-white/65">
-        The image above the products on the machine screen. Each design comes in the exact shape for VTM and BuzzBot.
+        The image above the products on the machine screen. Sized to the exact shape for VTM and BuzzBot.
       </p>
       {headers.map((header) => (
         <section key={header.id} className="mt-12" aria-labelledby={`header-${header.id}`}>

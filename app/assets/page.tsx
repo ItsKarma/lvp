@@ -42,7 +42,7 @@ export default function AssetsPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {[
             { href: '/assets/pack-icons', title: 'Pack icons', note: `${packIcons.length} product images`, src: iconFile(packIcons[0]) },
-            { href: '/assets/headers', title: 'Machine headers', note: `${headers.length} designs, sized for VTM and BuzzBot`, src: headerFile(headers[0], headerMachines[0]) },
+            { href: '/assets/headers', title: 'Machine headers', note: 'Sized for VTM and BuzzBot', src: headerFile(headers[0], headerMachines[0]) },
           ].map((tile) => (
             <Link key={tile.href} href={tile.href} className="card-surface overflow-hidden hover:border-bolt/60">
               {/* eslint-disable-next-line @next/next/no-img-element -- shown exactly as exported */}

@@ -322,14 +322,16 @@ actually implemented, rather than restoring links to missing public files.
 the products on a machine. Unlike the MP4s, these rendered files are committed, so they
 can be downloaded straight from the site.
 
-- Edit names, copy, and colors in [still-catalog.js](../public/assets/still-catalog.js);
-  the SVG artwork is in [still-art.js](../public/assets/still-art.js).
+- Edit names, copy, and which packs appear in [still-catalog.js](../public/assets/still-catalog.js);
+  layouts and colors are in [still-art.js](../public/assets/still-art.js).
 - Render with `npm run export:stills`, or one design with
-  `npm run export:stills -- mystery-3-pack` (headers: `header-classic`). No server needed.
+  `npm run export:stills -- mystery-3-pack` (header: `header-classic`). No server needed.
   Set `CHROMIUM_PATH` to use a browser other than Playwright's own.
-- The Japanese pack text uses the computer's own Japanese font (built into macOS; install
-  Noto Sans JP elsewhere). Without one it may render as empty boxes.
-- Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
+- Headers use the booster photos in `public/`. To feature another set, change `packs`
+  (left, right, front) and render again.
 - Headers keep the ratio of the images they replace: VTM 1942 x 809, and BuzzBot
   1024 x 734 (rendered at double size, 2048 x 1468).
-- The artwork is original. Do not add official card backs, logos, characters, or the Poké Ball.
+- Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
+- `dela-gothic-one-mystery.woff2` holds only the letters in "ミステリーパック". Other Japanese
+  text needs a new subset of Dela Gothic One.
+- Style: flat black, red, and white with Anton lettering. No foil shine or starbursts.
