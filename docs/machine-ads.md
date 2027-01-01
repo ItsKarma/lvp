@@ -334,4 +334,4 @@ can be downloaded straight from the site.
 - Icons are 1000 x 1000: a transparent PNG and a white-background JPG.
 - `dela-gothic-one-mystery.woff2` holds only the letters in "ミステリーパック". Other Japanese
   text needs a new subset of Dela Gothic One.
-- Style: flat black, red, and white with Anton lettering. No foil shine or starbursts.
+- Style: flat black, red, and white with Anton lettering; English packs use blue, Japanese packs use red. No foil shine or starbursts.

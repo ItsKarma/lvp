@@ -3,6 +3,12 @@
 const RED = '#dd1a1a';
 const BLACK = '#111';
 
+// Packs sold by language get a colored circle; plain mystery packs have none.
+const languages = {
+  english: { color: '#1f55d6', top: 92, size: 470 },
+  japanese: { color: RED, top: 134, size: 430, heading: 'ミステリーパック' },
+};
+
 export const stillCss = `
   *{box-sizing:border-box;margin:0}body{font-family:Anton}
   .a{position:absolute}.label{position:absolute;white-space:nowrap}
@@ -18,27 +24,28 @@ const edge = (from, flat, tip) => Array.from({ length: teeth + 1 }, (_, i) => {
 const zigzag = `polygon(${[...edge(false, 1.3, 0), ...edge(true, 98.7, 100)].join(',')})`;
 
 // One black pack, 532 x 940, centered on x, y.
-function pack({ x, y, scale = 1, turn = 0, japanese, lines }) {
+function pack({ x, y, scale = 1, turn = 0, language, lines }) {
+  const look = languages[language];
   const crimp = (side) => `<div class="a" style="left:0;right:0;${side}:0;height:52px;background:repeating-linear-gradient(90deg,#0000 0 8px,#333 8px 10px)"></div>`;
-  const mark = japanese
-    ? `<div class="a" style="left:0;right:0;top:66px;text-align:center;font:48px/1 Dela;color:#fff">ミステリーパック</div>
-       <div class="a" style="left:45px;top:134px;width:430px;height:430px;border-radius:50%;background:${RED}"></div>
-       <div class="a" style="left:0;right:0;top:106px;text-align:center;font-size:400px;line-height:1.2;color:#fff">?</div>`
+  const mark = look
+    ? `${look.heading ? `<div class="a" style="left:0;right:0;top:66px;text-align:center;font:48px/1 Dela;color:#fff">${look.heading}</div>` : ''}
+       <div class="a" style="left:${261 - look.size / 2}px;top:${look.top}px;width:${look.size}px;height:${look.size}px;border-radius:50%;background:${look.color}"></div>
+       <div class="a" style="left:0;right:0;top:${look.top + look.size / 2 - 243}px;text-align:center;font-size:${look.size * 0.93}px;line-height:${486 / (look.size * 0.93)};color:#fff">?</div>`
     : '<div class="a" style="left:0;right:0;top:36px;text-align:center;font-size:644px;line-height:1;color:#fff">?</div>';
-  const label = lines ? `<div class="label" style="left:50%;top:${japanese ? 606 : 614}px;transform:translateX(-50%) rotate(-6deg)">
-      <span style="background:${japanese ? '#fff' : RED};color:${japanese ? BLACK : '#fff'};font-size:${japanese ? 116 : 128}px;line-height:1.24;padding:0 32px">${lines[0]}</span>
-      <span style="background:${japanese ? RED : '#fff'};color:${japanese ? '#fff' : BLACK};font-size:70px;line-height:1.34;padding:0 32px;margin-left:auto;margin-right:${japanese ? 0 : 44}px">${lines[1]}</span></div>` : '';
+  const label = lines ? `<div class="label" style="left:50%;top:${look ? 606 : 614}px;transform:translateX(-50%) rotate(-6deg)">
+      <span style="background:${look ? '#fff' : RED};color:${look ? BLACK : '#fff'};font-size:${look ? 116 : 128}px;line-height:1.24;padding:0 32px">${lines[0]}</span>
+      <span style="background:${look ? look.color : '#fff'};color:${look ? '#fff' : BLACK};font-size:70px;line-height:1.34;padding:0 32px;margin-left:auto;margin-right:${look ? 0 : 44}px">${lines[1]}</span></div>` : '';
   return `<div class="a" style="left:${x - 266}px;top:${y - 470}px;width:532px;height:940px;transform:rotate(${turn}deg) scale(${scale});filter:drop-shadow(0 8px 12px #0005)">
     <div class="a" style="inset:0;background:#565656;clip-path:${zigzag}"></div>
     <div class="a" style="inset:5px;background:#161616;clip-path:${zigzag}">${crimp('top')}${crimp('bottom')}${mark}</div>${label}</div>`;
 }
 
 export function iconHtml(icon) {
-  const { japanese, lines } = icon;
-  if (icon.count === 1) return pack({ x: 500, y: 495, japanese, lines });
-  return pack({ x: 298, y: 525, scale: 0.77, turn: -11, japanese })
-    + pack({ x: 702, y: 525, scale: 0.77, turn: 11, japanese })
-    + pack({ x: 500, y: 490, scale: 0.94, japanese, lines });
+  const { language, lines } = icon;
+  if (icon.count === 1) return pack({ x: 500, y: 495, language, lines });
+  return pack({ x: 298, y: 525, scale: 0.77, turn: -11, language })
+    + pack({ x: 702, y: 525, scale: 0.77, turn: 11, language })
+    + pack({ x: 500, y: 490, scale: 0.94, language, lines });
 }
 
 // Repeatable random numbers, so every export is identical.

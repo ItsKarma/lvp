@@ -6,8 +6,10 @@ export const iconSize = 1000;
 export const packIcons = [
   { id: 'mystery-pack', title: 'Mystery Pack', note: 'One pack', count: 1, lines: ['MYSTERY', 'PACK'] },
   { id: 'mystery-3-pack', title: 'Mystery 3-Pack', note: 'Bundle of three', count: 3, lines: ['MYSTERY', '3-PACK'] },
-  { id: 'mystery-japanese-pack', title: 'Japanese Mystery Pack', note: 'One Japanese pack', count: 1, japanese: true, lines: ['JAPANESE', 'MYSTERY PACK'] },
-  { id: 'mystery-japanese-3-pack', title: 'Japanese Mystery 3-Pack', note: 'Bundle of three Japanese packs', count: 3, japanese: true, lines: ['JAPANESE', 'MYSTERY 3-PACK'] },
+  { id: 'mystery-english-pack', title: 'English Mystery Pack', note: 'One English pack', count: 1, language: 'english', lines: ['ENGLISH', 'MYSTERY PACK'] },
+  { id: 'mystery-english-3-pack', title: 'English Mystery 3-Pack', note: 'Bundle of three English packs', count: 3, language: 'english', lines: ['ENGLISH', 'MYSTERY 3-PACK'] },
+  { id: 'mystery-japanese-pack', title: 'Japanese Mystery Pack', note: 'One Japanese pack', count: 1, language: 'japanese', lines: ['JAPANESE', 'MYSTERY PACK'] },
+  { id: 'mystery-japanese-3-pack', title: 'Japanese Mystery 3-Pack', note: 'Bundle of three Japanese packs', count: 3, language: 'japanese', lines: ['JAPANESE', 'MYSTERY 3-PACK'] },
 ];
 
 // Ratios come from the header images already on the machines. Keep them exact.
