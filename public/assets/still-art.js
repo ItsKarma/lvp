@@ -92,7 +92,7 @@ function backdrop(W, H, wide) {
     + stroke({ x: length * 0.03, y: 108 * k, length: length * 0.94, width: 12 * k, color: RED, seed: seed + 21, ragged: 0.2 });
   const stripes = wide
     ? turned(-7, -150, 462, bands(620, 1.05, 5)) + turned(-9, 1560, 372, bands(560, 1.15, 42))
-    : turned(-17, -120, 462, bands(470, 0.8, 5)) + turned(-17, 760, 262, bands(460, 0.95, 42)) + turned(-24, 250, 742, bands(620, 0.7, 63));
+    : turned(-17, -120, 434, bands(470, 0.8, 5)) + turned(-17, 760, 262, bands(460, 0.95, 42)) + turned(-24, 250, 742, bands(620, 0.7, 63));
   const dots = (id, cx, cy) => `<radialGradient id="g${id}" cx="${cx}" cy="${cy}" r="${wide ? 0.24 : 0.3}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="m${id}"><rect width="${W}" height="${H}" fill="url(#g${id})"/></mask>`;
   const fill = (id) => `<rect width="${W}" height="${H}" fill="url(#dots)" mask="url(#m${id})"/>`;
   return `<svg class="a" style="left:0;top:0" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
