@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "export:ad": "node scripts/export-ad.mjs",
+    "export:stills": "node scripts/export-stills.mjs",
     "test:ad": "node --test scripts/ad.test.mjs",
     "test:ad:export": "node --test scripts/export-ad.test.mjs"
   },

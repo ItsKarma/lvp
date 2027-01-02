@@ -315,3 +315,25 @@ visually checking every new design or testing physical-machine compatibility.
 Keep the catalog, editable art, tests, and this guide in source control.
 Keep local MP4s out. Revisit hosting/download UI together when Blob storage is
 actually implemented, rather than restoring links to missing public files.
+
+## Still images: pack icons and machine headers
+
+`/assets/pack-icons` has product images and `/assets/headers` has the strip shown above
+the products on a machine. Unlike the MP4s, these rendered files are committed, so they
+can be downloaded straight from the site.
+
+- Edit names, copy, and which packs appear in [still-catalog.js](../public/assets/still-catalog.js);
+  layouts and colors are in [still-art.js](../public/assets/still-art.js).
+- Render with `npm run export:stills`, or one design with
+  `npm run export:stills -- mystery-3-pack` (header: `header-classic`). No server needed.
+  Set `CHROMIUM_PATH` to use a browser other than Playwright's own.
+- Headers use the booster photos in `public/`. To feature another set, change `packs`
+  (left, right, front) and render again.
+- Headers keep the ratio of the images they replace: VTM 1942 x 809, and BuzzBot
+  1024 x 734 (rendered at double size, 2048 x 1468).
+- Icons match the booster photos' shape, 525 x 1000 (rendered at double size, 1050 x 2000),
+  and are cropped to the pack with only a sliver of margin. Each has a transparent PNG and
+  a white-background JPG.
+- `dela-gothic-one-mystery.woff2` holds only the letters in "ミステリーパック". Other Japanese
+  text needs a new subset of Dela Gothic One.
+- Style: flat black, red, and white with Anton lettering; English packs use blue, Japanese packs use red. No foil shine or starbursts.
