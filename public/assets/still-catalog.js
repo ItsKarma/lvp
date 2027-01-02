@@ -14,6 +14,7 @@ export const packIcons = [
   { id: 'mystery-english-3-pack', title: 'English Mystery 3-Pack', note: 'Bundle of three English packs', count: 3, language: 'english', lines: ['ENGLISH', 'MYSTERY 3-PACK'] },
   { id: 'mystery-japanese-pack', title: 'Japanese Mystery Pack', note: 'One Japanese pack', count: 1, language: 'japanese', lines: ['JAPANESE', 'MYSTERY PACK'] },
   { id: 'mystery-japanese-3-pack', title: 'Japanese Mystery 3-Pack', note: 'Bundle of three Japanese packs', count: 3, language: 'japanese', lines: ['JAPANESE', 'MYSTERY 3-PACK'] },
+  { id: 'mystery-graded-slab', title: 'Graded Mystery Slab', note: 'One graded card in a hard case', slab: true, lines: ['MYSTERY', 'GRADED SLAB'] },
 ];
 
 // Ratios come from the header images already on the machines. Keep them exact.

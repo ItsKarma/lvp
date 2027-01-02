@@ -40,10 +40,30 @@ function pack({ x, y, scale = 1, turn = 0, language, lines, shadow }) {
     <div class="a" style="inset:5px;background:#161616;clip-path:${zigzag}">${crimp('top')}${crimp('bottom')}${mark}</div>${label}</div>`;
 }
 
+// A graded card in a clear hard case, 511 x 986, centered in the frame. The design is
+// generic on purpose: no grading company's label, and no grade or serial number.
+function slab({ lines }) {
+  const box = (left, top, width, height, rest, inner = '') => `<div class="a" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;${rest}">${inner}</div>`;
+  const plate = box(42, 42, 427, 178, `background:linear-gradient(90deg,#fff 282px,${BLACK} 282px) border-box;border:3px solid ${BLACK};border-radius:8px;overflow:hidden`,
+    `<div class="a" style="left:20px;top:22px;font-size:76px;line-height:1;color:${BLACK}">GRADED</div>
+     <div class="a" style="left:21px;top:112px;font-size:32px;line-height:1;letter-spacing:1px;color:${RED}">MYSTERY CARD</div>
+     <div class="a" style="right:0;top:0;width:142px;height:100%;color:#fff;text-align:center">
+       <div style="font-size:24px;line-height:1;letter-spacing:2px;margin-top:18px">GRADE</div><div style="font-size:112px;line-height:1.08">?</div></div>`);
+  const card = box(42, 262, 427, 598, 'background:#161616;border:10px solid #fff;outline:3px solid #b4bec7;border-radius:20px;overflow:hidden',
+    '<div class="a" style="left:0;right:0;top:-2px;text-align:center;font-size:440px;line-height:1;color:#fff">?</div>');
+  const label = `<div class="label" style="left:262px;top:694px;transform:translateX(-50%) rotate(-6deg)">
+      <span style="background:${RED};font-size:118px;line-height:1.24;padding:0 28px">${lines[0]}</span>
+      <span style="background:#fff;color:${BLACK};font-size:60px;line-height:1.34;padding:0 26px;margin-left:auto;margin-right:10px;outline:3px solid ${BLACK}">${lines[1]}</span></div>`;
+  return box(7, 7, 511, 986, 'background:#e3e9ee;border:4px solid #8f9ba6;border-radius:30px',
+    box(10, 10, 483, 958, 'border:3px solid #fff;border-radius:20px')
+    + box(-4, -4, 511, 986, '', plate + card + label));
+}
+
 // Fills the 525 x 1000 frame with a sliver of margin. Bundles are a stepped stack, which
 // keeps the same outline shape as a single pack; a fan would leave empty space.
 export function iconHtml(icon) {
   const { count, language, lines } = icon;
+  if (icon.slab) return slab(icon);
   const full = 0.972;
   if (count === 1) return pack({ x: 262.5, y: 500, scale: full, language, lines });
   const scale = full * 0.8;
